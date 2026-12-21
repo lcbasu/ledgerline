@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>sample invoice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif:wght@400;700&family=Inter:wght@400;600;700&family=Caveat:wght@500&family=Courier+Prime&display=swap">
+<style>
+@page{size:794px 1123px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:794px;height:1123px;overflow:hidden;background:#fff}
+body.photo{background:#5b4632}
+.page{position:absolute;left:0;top:0;width:794px;height:1123px;background:#fff;padding:54px 58px;color:#1b1b1b;font:13px/1.45 Inter,"Noto Sans Devanagari","Noto Sans Tamil",sans-serif}
+body.scan .page{filter:grayscale(1) contrast(1.15) brightness(1.02);transform:rotate(.55deg) translate(4px,2px);background:#fbfbf8}
+body.photo .page{width:700px;height:990px;left:56px;top:60px;padding:46px 48px;font-size:11.4px;transform:perspective(1400px) rotateX(4deg) rotateZ(-2.6deg);transform-origin:50% 40%;box-shadow:0 30px 50px -20px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.4);background:linear-gradient(115deg,#fffdf6 0%,#f7f1e2 55%,#e9e0cb 100%)}
+body.photo::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,245,220,.22),rgba(0,0,0,.38) 85%);pointer-events:none}
+.hd{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.nm{font:700 24px/1.15 "Noto Serif","Noto Sans Devanagari","Noto Sans Tamil",serif}
+.nm2{font:600 13px/1.3 Inter;letter-spacing:.06em;color:#333;margin-top:3px}
+.ad{color:#444;font-size:11.5px;margin-top:6px;line-height:1.55}
+.logo{width:64px;height:64px;border-radius:50%;border:3px solid #7a2e1f;display:grid;place-items:center;font:700 22px "Noto Serif",serif;color:#7a2e1f;flex:none}
+.ti{margin:20px 0 14px;text-align:center;font-weight:700;font-size:14px;letter-spacing:.08em;border-top:2px solid #222;border-bottom:1px solid #222;padding:6px 0}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font-size:12px}
+.meta div span{color:#555}
+.bill{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border:1px solid #bbb;padding:8px 10px;font-size:11.5px;line-height:1.5}
+.box b{display:block;font-size:10.5px;color:#666;font-weight:600;letter-spacing:.04em;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12px}
+th{background:#efefef;font-weight:600;text-align:left;border:1px solid #999;padding:6px 6px;font-size:11px}
+td{border:1px solid #999;padding:7px 6px;vertical-align:top}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.sub{font-size:10.5px;color:#555}
+.tot{margin-left:auto;width:330px;margin-top:10px;font-size:12.5px}
+.tot div{display:flex;justify-content:space-between;padding:4px 6px}
+.tot .g{border-top:2px solid #222;border-bottom:2px solid #222;font-weight:700;font-size:14px;margin-top:4px}
+.words{margin-top:12px;font-size:11.5px}
+.bank{margin-top:16px;font-size:11.5px;line-height:1.6}
+.foot{position:absolute;left:58px;right:58px;bottom:46px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:#444}
+body.photo .foot{left:48px;right:48px;bottom:38px}
+.sign{font:500 30px/1 Caveat,cursive;color:#1e2f6b;transform:rotate(-4deg);display:inline-block}
+.stamp{position:absolute;right:120px;bottom:110px;width:120px;height:120px;border:3px double #5d2f86;border-radius:50%;color:#5d2f86;display:grid;place-items:center;text-align:center;font:700 10.5px/1.25 Inter;transform:rotate(-14deg);opacity:.7}
+.irn{margin-top:14px;display:flex;gap:14px;align-items:center;font:10px/1.4 "Courier Prime",monospace;color:#333;word-break:break-all}
+.qr{width:84px;height:84px;flex:none;background:#fff;display:grid;grid-template-columns:repeat(21,1fr)}
+.qr i{display:block}
+.qr i.k{background:#111}
+.hand{font:500 22px/1 Caveat,cursive;color:#1e2f6b}
+#boxes{position:absolute;top:3000px;left:0;white-space:pre}
+</style></head>
+<body>
+<div class="page" id="page"></div>
+<pre id="boxes"></pre>
+<script>
+const q = new URLSearchParams(location.search);
+const id = q.get("id") || "s1";
+const D = {
+  s1: { mode: "scan", lang: "hi-IN",
+    nameLocal: "श्री बालाजी पैकेजिंग", nameEn: "SHREE BALAJI PACKAGING", logo: "श्री",
+    addr: "प्लॉट 14, पीन्या औद्योगिक क्षेत्र, दूसरा चरण, बेंगलुरु 560058<br>फ़ोन 080-2839 1144 · ईमेल accounts@sbpack.example",
+    gstin: "29AAKFS4821M1ZM", title: "कर बीजक / TAX INVOICE",
+    meta: [["बीजक सं. / Invoice No.", "INV/26-27/0871", "invoice_number"], ["दिनांक / Date", "22-11-2026", "invoice_date"], ["क्रेता आदेश सं. / PO No.", "PO-4471", "po_number"], ["आपूर्ति का स्थान", "कर्नाटक (29)", null]],
+    buyer: ["क्रेता / Bill to", "Nilgiri Foods Pvt Ltd", "Survey 88, Jigani Industrial Area, Anekal, Bengaluru 562106", "29AAECN7314K1Z5"],
+    ship: ["भेजने का पता / Ship to", "Nilgiri Foods Pvt Ltd — Plant 2", "Survey 88, Jigani Industrial Area, Bengaluru 562106", null],
+    cols: ["क्र.", "विवरण / Description", "HSN", "मात्रा / Qty", "दर / Rate", "राशि ₹"],
+    lines: [["1", "नालीदार डिब्बा 5-प्लाई<div class=sub>Corrugated box 5-ply 18×12×10 in</div>", "4819", "1,200 नग", "18.50", "22,200.00", "18"]],
+    tax: [["कर योग्य मूल्य / Taxable", "22,200.00", "taxable_total"], ["CGST @ 9%", "1,998.00", "cgst_amount"], ["SGST @ 9%", "1,998.00", "sgst_amount"]],
+    total: ["कुल / Total", "26,196.00"],
+    words: "शब्दों में: छब्बीस हज़ार एक सौ छियानवे रुपये मात्र",
+    bank: "बैंक: HDFC बैंक, पीन्या शाखा · खाता सं. 50200019884417 · IFSC <span data-f=bank_ifsc>HDFC0001234</span>",
+    sign: "R. Agarwal", stamp: "SHREE BALAJI<br>PACKAGING<br>★ BENGALURU ★", footL: "यह कंप्यूटर जनित बीजक है · E. & O.E." },
+  s2: { mode: "flat", lang: "ta-IN",
+    nameLocal: "ஸ்ரீ முருகன் டிரேடர்ஸ்", nameEn: "SRI MURUGAN TRADERS", logo: "ஸ்ரீ",
+    addr: "12, பெரிய கடை வீதி, டவுன் ஹால், கோயம்புத்தூர் 641001<br>தொலைபேசி 0422-239 4410 · மசாலா மொத்த வியாபாரம்",
+    gstin: "33AHMPM5521R1ZT", title: "வரி விலைப்பட்டியல் / TAX INVOICE",
+    meta: [["பில் எண் / Invoice No.", "SMT/2026/1184", "invoice_number"], ["தேதி / Date", "19-11-2026", "invoice_date"], ["கொள்முதல் ஆணை / PO No.", "PO-4502", "po_number"], ["விநியோக இடம்", "தமிழ்நாடு (33)", null]],
+    buyer: ["வாங்குபவர் / Bill to", "Nilgiri Foods Pvt Ltd", "SF 214, Kurichi Industrial Estate, Coimbatore 641021", "33AAECN7314K1ZG"],
+    ship: ["அனுப்பும் முகவரி / Ship to", "Nilgiri Foods Pvt Ltd — Spice unit", "SF 214, Kurichi Industrial Estate, Coimbatore 641021", null],
+    cols: ["எண்", "பொருள் / Description", "HSN", "அளவு / Qty", "விலை / Rate", "தொகை ₹"],
+    lines: [
+      ["1", "கருப்பு மிளகு (முழு, தரம் பிரித்தது)<div class=sub>Black pepper whole, garbled</div>", "0904", "250 கிலோ", "412.00", "1,03,000.00", "5"],
+      ["2", "பச்சை ஏலக்காய் 8 மி.மீ<div class=sub>Green cardamom 8 mm</div>", "0908", "20 கிலோ", "2,450.00", "49,000.00", "5"]],
+    tax: [["வரிக்குட்பட்ட மதிப்பு / Taxable", "1,52,000.00", "taxable_total"], ["CGST @ 2.5%", "3,800.00", "cgst_amount"], ["SGST @ 2.5%", "3,800.00", "sgst_amount"]],
+    total: ["மொத்தம் / Total", "1,59,600.00"],
+    words: "வார்த்தைகளில்: ஒரு லட்சத்து ஐம்பத்தொன்பதாயிரத்து அறுநூறு ரூபாய் மட்டும்",
+    bank: "வங்கி: இந்தியன் ஓவர்சீஸ் வங்கி, டவுன் ஹால் கிளை · கணக்கு எண் 045602000012290 · IFSC <span data-f=bank_ifsc>IOBA0000456</span>",
+    sign: "M. Senthil", stamp: "SRI MURUGAN<br>TRADERS<br>★ COIMBATORE ★", footL: "சரக்கு திருப்பி எடுக்கப்படாது · E. & O.E." },
+  s3: { mode: "digital", lang: "en-IN",
+    nameLocal: "Deccan Labels & Print Pvt Ltd", nameEn: "LABELS · SLEEVES · CARTON PRINTING", logo: "DL",
+    addr: "Plot 7B, IDA Cherlapally Phase II, Hyderabad 500051, Telangana<br>CIN U22219TG2011PTC074512 · billing@deccanlabels.example",
+    gstin: "36AAFCD2290Q1Z6", title: "TAX INVOICE",
+    meta: [["Invoice No.", "DLP/1123/26", "invoice_number"], ["Invoice date", "14-11-2026", "invoice_date"], ["Buyer's order", "PO-4488", "po_number"], ["Place of supply", "Karnataka (29)", null]],
+    buyer: ["Bill to", "Nilgiri Foods Pvt Ltd", "Survey 88, Jigani Industrial Area, Anekal, Bengaluru 562106", "29AAECN7314K1Z5"],
+    ship: ["Ship to", "Nilgiri Foods Pvt Ltd — Plant 2", "Survey 88, Jigani Industrial Area, Bengaluru 562106", null],
+    cols: ["#", "Description of goods", "HSN", "Qty", "Rate", "Amount ₹"],
+    lines: [["1", "Printed BOPP labels 100 × 50 mm, 4 colour<div class=sub>Roll of 1,000 · artwork NF-OIL-1L-v3</div>", "4821", "10,000 nos", "1.20", "12,000.00", "18"]],
+    tax: [["Taxable value", "12,000.00", "taxable_total"], ["IGST @ 18%", "2,160.00", "igst_amount"]],
+    total: ["Grand total", "14,160.00"],
+    words: "Amount in words: Rupees Fourteen Thousand One Hundred Sixty Only",
+    bank: "Bank: ICICI Bank, Cherlapally · A/c 003905008812 · IFSC <span data-f=bank_ifsc>ICIC0000789</span>",
+    irn: "IRN 7c1e0b9a4f2d8e63a5b10c47d9e2f6a83b5c7d1e9f0a2b4c6d8e0f1a3b5c7d9e · Ack No. 162612345678901 · Ack date 14-11-2026",
+    sign: "for Deccan Labels & Print Pvt Ltd", footL: "Subject to Hyderabad jurisdiction · This is a computer generated invoice" },
+  s4: { mode: "photo", lang: "en-IN",
+    nameLocal: "सह्याद्री स्टील कंटेनर्स प्रा. लि.", nameEn: "SAHYADRI STEEL CONTAINERS PVT LTD", logo: "SS",
+    addr: "Gat No. 412, Chakan MIDC Phase II, Pune 410501, Maharashtra<br>Ph 02135-668 210 · sales@sahyadristeel.example",
+    gstin: "27AAJCS6408H1Z5", title: "TAX INVOICE",
+    meta: [["Invoice No.", "SSC/26-27/0412", "invoice_number"], ["Date", "26-11-2026", "invoice_date"], ["Your PO", "PO-4495", "po_number"], ["Place of supply", "Karnataka (29)", null]],
+    buyer: ["Bill to", "Nilgiri Foods Pvt Ltd", "Survey 88, Jigani Industrial Area, Anekal, Bengaluru 562106", "29AAECN7314K1Z5"],
+    ship: ["Consignee", "Nilgiri Foods Pvt Ltd — Plant 2", "Bengaluru 562106 · LR 88231 · Truck MH12 RT 4471", null],
+    cols: ["Sr", "Description", "HSN", "Qty", "Rate", "Amount ₹"],
+    lines: [["1", "SS 304 drum, 200 litre, open top with clamp<div class=sub>Food grade, 1.2 mm</div>", "7310", "40 nos", "2,850.00", "1,14,000.00", "18"]],
+    tax: [["Taxable value", "1,14,000.00", "taxable_total"], ["CGST @ 9%", "10,260.00", "cgst_amount"], ["SGST @ 9%", "10,260.00", "sgst_amount"]],
+    total: ["Total", "1,34,520.00"],
+    words: "Rupees One Lakh Thirty Four Thousand Five Hundred Twenty Only",
+    bank: "Bank: State Bank of India, Chakan · A/c 39881206650 · IFSC <span data-f=bank_ifsc>SBIN0004321</span>",
+    sign: "A. Kulkarni", stamp: "SAHYADRI<br>STEEL<br>★ CHAKAN ★", footL: "Goods once sold will not be taken back", hand: "Recd. 40 drums — 27/11" },
+};
+const d = D[id];
+document.body.className = d.mode;
+const qr = () => { let s = ""; let x = 7; for (let i = 0; i < 441; i++) { x = (x * 1103515245 + 12345) & 0x7fffffff; const r = Math.floor(i / 21), c = i % 21; const finder = (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7); const on = finder ? (r % 6 === 0 || c % 6 === 0 || (r % 14 > 1 && r % 14 < 5 && c % 14 > 1 && c % 14 < 5) || (c > 13 && (c - 14) % 6 === 0) || (r > 13 && (r - 14) % 6 === 0) || (r < 7 && c > 13 && r > 1 && r < 5 && c > 15 && c < 19) || (r > 13 && c < 7 && r > 15 && r < 19 && c > 1 && c < 5)) : (x >> 7) % 2 === 0; s += `<i class="${on ? "k" : ""}"></i>`; } return s; };
+document.getElementById("page").innerHTML = `
+  <div class="hd">
+    <div><div class="nm" data-f="supplier_name">${d.nameLocal}</div><div class="nm2">${d.nameEn}</div>
+      <div class="ad">${d.addr}<br><b>GSTIN <span data-f="supplier_gstin">${d.gstin}</span></b></div></div>
+    <div class="logo">${d.logo}</div>
+  </div>
+  <div class="ti">${d.title}</div>
+  <div class="meta">${d.meta.map(([k, v, f]) => `<div><span>${k}:</span> <b ${f ? `data-f="${f}"` : ""}>${v}</b></div>`).join("")}</div>
+  <div class="bill">
+    <div class="box"><b>${d.buyer[0]}</b><span data-f="buyer_name">${d.buyer[1]}</span><br>${d.buyer[2]}<br>GSTIN <span data-f="buyer_gstin">${d.buyer[3]}</span></div>
+    <div class="box"><b>${d.ship[0]}</b>${d.ship[1]}<br>${d.ship[2]}</div>
+  </div>
+  <table><tr>${d.cols.map((c, i) => `<th class="${i >= 3 ? "r" : ""}">${c}</th>`).join("")}</tr>
+    ${d.lines.map((l, i) => `<tr><td>${l[0]}</td><td data-f="line_items.${i}.description">${l[1]}</td><td data-f="line_items.${i}.hsn_sac">${l[2]}</td><td class="r" data-f="line_items.${i}.quantity">${l[3]}</td><td class="r" data-f="line_items.${i}.rate">${l[4]}</td><td class="r" data-f="line_items.${i}.taxable_value">${l[5]}</td></tr>`).join("")}
+    <tr><td colspan="6" style="height:${d.mode === "photo" ? 90 : 150 - 46 * (d.lines.length - 1)}px;border-top:0"></td></tr>
+  </table>
+  <div class="tot">${d.tax.map(([k, v, f]) => `<div><span>${k}</span><span data-f="${f}">${v}</span></div>`).join("")}
+    <div class="g"><span>${d.total[0]}</span><span data-f="grand_total">${d.total[1]}</span></div></div>
+  <div class="words">${d.words}</div>
+  <div class="bank">${d.bank}</div>
+  ${d.irn ? `<div class="irn"><div class="qr">${qr()}</div><div>${d.irn}</div></div>` : ""}
+  ${d.hand ? `<div class="hand" style="position:absolute;left:70px;top:612px;transform:rotate(-5deg)">${d.hand}</div>` : ""}
+  ${d.stamp ? `<div class="stamp">${d.stamp}</div>` : ""}
+  <div class="foot"><span>${d.footL}</span><span style="text-align:right">${d.sign && d.mode !== "digital" ? `<span class="sign">${d.sign}</span><br>` : ""}Authorised signatory${d.mode === "digital" ? `<br>${d.sign}` : ""}</span></div>`;
+
+function measure() {
+  const W = 794, H = 1123, out = {}; // the page size, not the window: headless windows differ between modes
+  for (const el of document.querySelectorAll("[data-f]")) {
+    const r = el.getBoundingClientRect();
+    const b = [r.left / W, r.top / H, r.right / W, r.bottom / H].map((v) => Math.round(Math.min(1, Math.max(0, v)) * 10000) / 10000);
+    out[el.dataset.f] = b;
+  }
+  document.getElementById("boxes").textContent = "BOXES" + JSON.stringify({ id, lang: d.lang, mode: d.mode, boxes: out }) + "ENDBOXES";
+}
+const FACES = ["400 13px Inter", "600 13px Inter", "700 13px Inter", "700 24px 'Noto Serif'", "400 13px 'Noto Sans Devanagari'", "700 13px 'Noto Sans Devanagari'", "400 13px 'Noto Sans Tamil'", "700 13px 'Noto Sans Tamil'", "500 30px Caveat", "400 10px 'Courier Prime'"];
+Promise.all(FACES.map((f) => document.fonts.load(f, "अआ கா Aa1"))).then(() => document.fonts.ready).then(() => setTimeout(measure, 300));
+</script>
+</body></html>

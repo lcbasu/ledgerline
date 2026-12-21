@@ -1,0 +1,32 @@
+{
+  "name": "ledgerline",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Accounts-payable agent that reads Indian vendor invoices with Sarvam Document AI, three-way matches them to PO and GRN, and shows the rupee cost of every check.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
+    "pages:dev": "npm run build && npx -y wrangler@4.45.0 pages dev dist --port 8788",
+    "samples": "node scripts/make-samples.mjs",
+    "record": "node scripts/record-fixtures.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250124.3",
+    "@preact/preset-vite": "^2.10.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.5"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "preact": "^10.25.4"
+  }
+}

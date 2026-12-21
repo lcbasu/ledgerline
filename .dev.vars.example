@@ -1,0 +1,2 @@
+# Copy to .dev.vars (git-ignored) for `npm run pages:dev` with live Sarvam calls.
+SARVAM_API_KEY=
