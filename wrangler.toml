@@ -1,0 +1,16 @@
+name = "ledgerline"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-20"
+
+[vars]
+# Live Sarvam calls switch on when the SARVAM_API_KEY secret is set.
+# Budget guards protect the account's credit (pages of Document AI per day).
+LIVE_PAGES_PER_DAY = "60"
+LIVE_PAGES_PER_VISITOR_PER_DAY = "10"
+MAX_PAGES_PER_INVOICE = "4"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ledgerline"
+database_id = "0bece877-fec7-46f0-b0df-ca152b733cdb"
+migrations_dir = "migrations"
