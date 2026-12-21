@@ -6,6 +6,7 @@
 @page{size:794px 1123px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:794px;height:1123px;overflow:hidden;background:#fff}
+@media print{html,body{height:1120px}.page{height:1120px}#boxes{display:none}}
 body.photo{background:#5b4632}
 .page{position:absolute;left:0;top:0;width:794px;height:1123px;background:#fff;padding:54px 58px;color:#1b1b1b;font:13px/1.45 Inter,"Noto Sans Devanagari","Noto Sans Tamil",sans-serif}
 body.scan .page{filter:grayscale(1) contrast(1.15) brightness(1.02);transform:rotate(.55deg) translate(4px,2px);background:#fbfbf8}
