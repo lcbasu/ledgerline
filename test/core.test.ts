@@ -148,6 +148,8 @@ describe("pricing", () => {
     expect(r.aiCostPerInvoice).toBeCloseTo(1.5084, 3);
     expect(r.aiCostPerMonth).toBeCloseTo(7542, 0);
     expect(r.costMultiple).toBeGreaterThan(2);
+    expect(r.manualCostPerInvoice).toBeCloseTo(34.1, 1);
+    expect(Math.round(r.customerSavingPerMonth)).toBe(121319); // 1,70,500 − 30,000 − 19,181
   });
 });
 

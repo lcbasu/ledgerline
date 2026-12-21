@@ -43,7 +43,7 @@ export function Costs({ checks, totals }: { checks: CheckRow[] | null; totals: T
             <div class="row"><span>AI cost per month</span><b>{formatRupees0(r.aiCostPerMonth)}</b></div>
             <div class="row"><span>Manual cost per invoice</span><b>₹{r.manualCostPerInvoice.toFixed(0)}</b></div>
             <div class="row"><span>Manual cost per month</span><b>{formatRupees0(r.manualCostPerMonth)}</b></div>
-            <div class="row"><span>Customer saves per month</span><b style={{ color: "var(--green)" }}>{formatRupees0(r.manualCostPerMonth - r.revenuePerMonth)}</b></div>
+            <div class="row"><span>Customer saves per month, after our fee and exception review</span><b style={{ color: "var(--green)" }}>{formatRupees0(r.customerSavingPerMonth)}</b></div>
             <div class="row"><span>Hours freed per month</span><b>{Math.round(r.hoursSavedPerMonth).toLocaleString("en-IN")} h</b></div>
             <div class="row"><span>Our gross margin</span><b>{pct(r.grossMargin)}</b></div>
             <div class="row" style={{ borderBottom: 0 }}><span>Price ÷ AI cost</span><b style={{ color: r.costMultiple >= 2 ? "var(--green)" : "var(--red)" }}>{r.costMultiple.toFixed(1)}×</b></div>

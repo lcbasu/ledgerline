@@ -1,6 +1,6 @@
 {
  "s1": {
-  "sha256": "9faa66684ea303edff97986790de45b8998abdbf4637ce904ab5bafcfa79c3ec",
+  "sha256": "c5fe50c578243b4b7a40abbcc58302fd392ba9815caddb7f2f041a1b89bd1661",
   "file": "s1-balaji-hindi.pdf",
   "language": "hi-IN",
   "recorded": false,
@@ -738,7 +738,7 @@
   }
  },
  "s3": {
-  "sha256": "9c4c22512e77394a1d2116f2b18602f49f72ce43e5710aedf18e88aa3debf67a",
+  "sha256": "7b00f7091ecde2a59aede4bc4653c380ce8c1f818366d568e48307c65a1bbd93",
   "file": "s3-deccan-english.pdf",
   "language": "en-IN",
   "recorded": false,

@@ -58,7 +58,11 @@ export interface RoiOutput {
   aiCostPerMonth: number; // ₹
   manualCostPerMonth: number; // ₹
   hoursSavedPerMonth: number;
+  /** People still review exceptions: minutes × hourly cost. */
+  residualReviewCostPerMonth: number; // ₹
   revenuePerMonth: number; // ₹
+  /** Manual cost − (our price + residual review). */
+  customerSavingPerMonth: number; // ₹
   grossMargin: number; // 0..1
   costMultiple: number; // price / AI cost
 }
@@ -72,9 +76,11 @@ export function roi(i: RoiInput): RoiOutput {
   const manualCostPerMonth = manualCostPerInvoice * i.invoicesPerMonth;
   const minutesAfter = i.exceptionShare * i.reviewMinutesPerException;
   const hoursSavedPerMonth = ((i.manualMinutesPerInvoice - minutesAfter) * i.invoicesPerMonth) / 60;
+  const residualReviewCostPerMonth = ((minutesAfter / 60) * i.hourlyCost) * i.invoicesPerMonth;
   const revenuePerMonth = i.pricePerInvoice * i.invoicesPerMonth;
   return {
-    manualCostPerInvoice, aiCostPerInvoice, aiCostPerMonth, manualCostPerMonth, hoursSavedPerMonth, revenuePerMonth,
+    manualCostPerInvoice, aiCostPerInvoice, aiCostPerMonth, manualCostPerMonth, hoursSavedPerMonth, residualReviewCostPerMonth, revenuePerMonth,
+    customerSavingPerMonth: manualCostPerMonth - revenuePerMonth - residualReviewCostPerMonth,
     grossMargin: revenuePerMonth ? 1 - aiCostPerMonth / revenuePerMonth : 0,
     costMultiple: aiCostPerInvoice ? i.pricePerInvoice / aiCostPerInvoice : 0,
   };

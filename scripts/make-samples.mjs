@@ -44,7 +44,7 @@ for (const s of SAMPLES) {
   if (s.kind === "digital-pdf") chrome(["--no-pdf-header-footer", `--print-to-pdf=${join(out, s.file)}`, url]);
   if (s.kind === "scan-pdf") {
     const wrap = join(tmp, `${s.id}-wrap.html`);
-    writeFileSync(wrap, `<!doctype html><style>@page{size:794px 1123px;margin:0}html,body{margin:0}img{display:block;width:794px;height:1123px}</style><img src="${pathToFileURL(png).href}">`);
+    writeFileSync(wrap, `<!doctype html><style>@page{size:794px 1123px;margin:0}html,body{margin:0}img{display:block;width:794px;height:1120px}</style><img src="${pathToFileURL(png).href}">`);
     chrome(["--no-pdf-header-footer", `--print-to-pdf=${join(out, s.file)}`, pathToFileURL(wrap).href]);
   }
   // Small thumbnail for the sample cards
