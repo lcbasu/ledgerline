@@ -121,7 +121,7 @@ describe("notes", () => {
     const m = matchInvoice(i, books());
     const n = templateNote(m, i, "Nilgiri Foods Pvt Ltd");
     expect(n.language).toBe("hi-IN");
-    expect(n.local).toContain("GRN-0932 के अनुसार 50 nos कम प्राप्त हुए");
+    expect(n.local).toContain("GRN-0932 के अनुसार 50 नग कम प्राप्त हुए");
     expect(n.local).toContain("₹1,091.50");
     expect(n.english).toContain("₹25,104.50");
     expect(noteKeepsFacts(m, n.english)).toBe(true);

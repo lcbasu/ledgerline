@@ -125,10 +125,18 @@ export function noteLanguageFor(m: MatchResult, inv: Invoice): string {
   return "en-IN";
 }
 
-function render(pack: Pack, m: MatchResult, inv: Invoice, buyer: string): string {
+/** Units in the note's own language: "50 nos" reads oddly in a Hindi sentence. */
+const UNITS: Partial<Record<TL, Record<string, string>>> = {
+  "hi-IN": { nos: "नग", kg: "किलो", box: "डिब्बे", pcs: "नग" },
+  "ta-IN": { nos: "எண்ணிக்கை", kg: "கிலோ", box: "பெட்டிகள்", pcs: "எண்ணிக்கை" },
+  "mr-IN": { nos: "नग", kg: "किलो", box: "खोकी", pcs: "नग" },
+};
+
+function render(pack: Pack, m: MatchResult, inv: Invoice, buyer: string, lang: TL = "en-IN"): string {
   const supplier = m.vendor?.name ?? inv.supplierName.value ?? "Supplier";
+  const local = (f: Record<string, string | number>) => (f.unit && UNITS[lang]?.[String(f.unit)] ? { ...f, unit: UNITS[lang]![String(f.unit)]! } : f);
   const items = supplierExceptions(m)
-    .map((e) => pack.lines[e.code]?.(e.facts))
+    .map((e) => pack.lines[e.code]?.(local(e.facts)))
     .filter((s): s is string => Boolean(s));
   const out = [pack.greet(supplier), "", pack.intro(inv.invoiceNumber.value ?? "", m.poNumber ?? ""), ...items.map((s) => `• ${s}`)];
   if (m.payNowPaise > 0 && m.holdPaise > 0) out.push("", pack.paid(formatPaise(m.payNowPaise)));
@@ -138,7 +146,7 @@ function render(pack: Pack, m: MatchResult, inv: Invoice, buyer: string): string
 
 export function templateNote(m: MatchResult, inv: Invoice, buyer: string, language = noteLanguageFor(m, inv)): NoteDraft {
   const lang = (TEMPLATE_LANGUAGES as readonly string[]).includes(language) ? (language as TL) : "en-IN";
-  return { language: lang, local: render(P[lang], m, inv, buyer), english: render(P["en-IN"], m, inv, buyer), by: "template" };
+  return { language: lang, local: render(P[lang], m, inv, buyer, lang), english: render(P["en-IN"], m, inv, buyer), by: "template" };
 }
 
 /** Messages for Sarvam 105B. Facts only; the model may not add amounts. */
